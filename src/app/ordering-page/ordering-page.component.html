@@ -12,7 +12,7 @@
         </ul>
     </article>
     <section class="filter-products"> 
-        <!-- Side filtration here -->
+       <app-filter (transferProducts)="getProductsFromFilter($event)"></app-filter>
         <div class="products">
             @for (food of displayProducts; track $index) {
                 <div class="card">
@@ -30,10 +30,22 @@
                         <button (click)="showDetails(food)"><span>View Details</span> <i class="fa-solid fa-eye" style="color: #ffffff;"></i></button>
                         <button (click)="addToCart(food)"><span>Add to cart</span> <i class="fa-solid fa-cart-shopping" style="color: #ffffff;"></i></button>
                     </div>
-                </div>
+                    <div class="cart-message" id="{{food.id}}">
+                        <p>Successfully added to cart.</p>
+                        <i class="fa-solid fa-boxes-packing fa-fade"></i>
+                    </div>
+             </div>
+            }
+            @empty {
+                <h1 style="align-self: center;">No products found!</h1>
             }
         </div>
     </section>
 </section>
+
+@if (showNotLogedIn) {
+    <app-not-loged-in></app-not-loged-in>
+}
+
 
 

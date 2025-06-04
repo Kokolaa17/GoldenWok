@@ -162,6 +162,35 @@
                     }
                 }
             }
+            .cart-message {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                left: 0;
+                top: 0;
+                border-radius: 5px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                font-size: 17px;
+                font-family: "Reggae One", system-ui;
+                backdrop-filter: blur(10px) brightness(60%);
+                display: none;
+                p {
+                    margin-top: 15px;
+                    color: rgb(0, 255, 0);
+                }
+                i {
+                    font-size: 50px;
+                    color: rgb(0, 255, 0);
+                    margin-top: 10px;
+                }
+            }
         }
     }
+}
+
+h1 {
+    color: #fff;
 }

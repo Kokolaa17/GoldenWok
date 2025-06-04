@@ -1,13 +1,15 @@
-import { Component } from '@angular/core';
+import { Component,} from '@angular/core';
 import { APIconnectionService } from '../apiconnection.service';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
 import { Category } from '../category';
 import { CategoryProducts } from '../category-products';
+import { NotLogedInComponent } from "../not-loged-in/not-loged-in.component";
+import { FilterComponent } from "./filter/filter.component";
 
 @Component({
   selector: 'app-ordering-page',
-  imports: [],
+  imports: [NotLogedInComponent, FilterComponent],
   templateUrl: './ordering-page.component.html',
   styleUrl: './ordering-page.component.scss'
 })
@@ -15,12 +17,14 @@ export class OrderingPageComponent {
   constructor(private API: APIconnectionService, public routing: Router, public cookies : CookieService){
     this.Categorys()
     this.allProducts()
+    this.getNoAccountAction()
   }
 
   public displayProducts:any;
   public foodCategorys: any;
   public allFood: any;
   public filteredFoodByCategory:any;
+  public showNotLogedIn: boolean = false;
   
 
   Categorys(){
@@ -29,13 +33,11 @@ export class OrderingPageComponent {
 
   allProducts(){
     this.API.getAllProducts().subscribe((data: CategoryProducts) => {
-      this.displayProducts = [];
       this.displayProducts = data;
     })
   }
 
   filterByCategory(categoryId: number){
-    this.displayProducts = [];
     this.API.categoryFiltration(categoryId).subscribe((data: any) => this.displayProducts = data.products);
   }
   
@@ -52,12 +54,16 @@ export class OrderingPageComponent {
         };
       
         this.API.addToCart(cartInfo).subscribe(() => {
-           this.getCartItems()
-          alert("Product added to cart successfully!")
+          this.getCartItems()
+          document.getElementById(`${food.id}`)!.style.display = "flex"
+          
+          setTimeout(() => {
+            document.getElementById(`${food.id}`)!.style.display = "none"
+          }, 2000);
         });
     }
     else {
-      alert("You need to be logged in to perform this action!")
+      this.showNotLogedIn = true;
     }
   }
 
@@ -66,5 +72,13 @@ export class OrderingPageComponent {
       console.log(data.length)
       this.API.transferProductsInCart.next(data.length)
     })
+  }
+
+  getNoAccountAction(){
+    this.API.transferCloseCreateOrLog.subscribe((data: boolean) => this.showNotLogedIn = data)
+  }
+
+  getProductsFromFilter(products : any){
+    this.displayProducts = products
   }
 }

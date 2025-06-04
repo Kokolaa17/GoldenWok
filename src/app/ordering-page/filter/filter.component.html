@@ -1,0 +1,21 @@
+<div class="filter-card">
+    <p>Filter <i class="fa-solid fa-filter"></i></p>
+    <div class="choose-spicness">
+        <label for="spicness">Spiciness: <span></span>{{choosenSpicness == -1 ? "Not chosen" : choosenSpicness}}</label>
+        <input id="spicness" type="range" min="-1" max="4" step="1" [(ngModel)]="choosenSpicness">
+    </div>
+    <div [style.visibility]="choosenSpicness == -1 ? 'hidden' : 'visible'" class="checkbox-option">
+        <input [(ngModel)]="noNuts" id="nuts" type="checkbox">
+        <label for="nuts">With nuts</label>
+    </div>
+     <div [style.visibility]="choosenSpicness == -1 ? 'hidden' : 'visible'" class="checkbox-option">
+        <input [(ngModel)]="vegOnly"   id="Vegetarian" type="checkbox">
+        <label for="Vegetarian">Vegetarian only</label>
+    </div>
+    <div class="action-buttons">
+        <button (click)="resetOptions()">Reset</button>
+        <button (click)="getProductsByFilter()">Apply Filter</button>
+    </div>
+    <h3 [style.display]="choosenSpicness == -1 ? 'block' : 'none'">GET ALL</h3>
+    <img src="/images/filterImage.png" alt="filter-image">
+</div>

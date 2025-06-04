@@ -1,0 +1,126 @@
+.filter-card {
+    position: sticky;
+    top: 50px;
+    width: 250px;
+    height: 370px;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    font-family: "Reggae One", system-ui;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-style: normal;
+    border-radius: 6px;
+    box-shadow: 0 0 5px 1px #B5221C;
+    animation: fromLeft 1s;
+    p {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 18px;
+        position: relative;
+        ::after {
+            position: absolute;
+            content: "";
+            left: 0;
+            bottom: 0;
+            width: 55px;
+            background-color: #010101;
+            height: 1px;
+        }
+        i {
+            color: #B5221C;
+        }
+    }
+    .choose-spicness {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 50px;
+        label {
+            font-size: 15px;
+        }
+        input {
+            appearance: none;
+            width: 200px;
+            height: 8px;
+            background: #B5221C;
+            border-radius: 5px;
+            outline: none;
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 20px;
+                height: 20px;
+                background: #fff;
+                border-radius: 50%;
+                cursor: pointer;
+                border: 2px solid #B5221C;
+            }
+        }
+    }
+    .checkbox-option {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        animation: fromBack 1s;
+        input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid red;
+            border-radius: 6px;
+            margin-right: 8px;
+            vertical-align: middle;
+            position: relative;
+            cursor: pointer;
+            &:checked::after {
+                content: '';
+                position: absolute;
+                left: 6px;
+                top: 1px;
+                width: 4px;
+                height: 10px;
+                border: solid red;
+                border-width: 0 2px 2px 0;
+                transform: rotate(45deg);
+            }
+        }
+        label {
+            cursor: pointer;
+        }
+    }
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        button {
+        height: 40px;
+        cursor: pointer;
+        overflow: hidden;
+        background-color: #B5221C;
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        font-weight: bold;
+        font-family: "Reggae One", system-ui;
+        position: relative;
+    }
+    }
+    img {
+        position: absolute;
+        height: 75px;
+        top: 50px;
+        left: 90px;
+    }
+    h3 {
+        position: absolute;
+        left: 70px;
+        top: 195px;
+        font-size: 22px;
+    }
+}
