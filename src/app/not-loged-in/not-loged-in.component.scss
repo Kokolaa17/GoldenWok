@@ -1,0 +1,85 @@
+section {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-backdrop-filter: blur(10px) brightness(50%);
+    backdrop-filter: blur(10px) brightness(50%);
+    transition: .3s;
+    z-index: 10;
+    .create-login {
+        min-width: 40%;
+        background-color: #fff;
+        position: relative;
+        border-radius: 15px;
+        border: 3px solid #e8e8e8;
+        padding: 10px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+        background-image: url("https://cdn.vectorstock.com/i/500p/39/33/chinese-dragon-template-red-background-vector-8953933.jpg");
+        background-position: center;
+        background-size: cover;
+        animation: fromBackRotate 1s;
+        font-family: "Reggae One", system-ui;
+        .close {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            border: none;
+            background-color: #B5221C;
+            color: #fff;
+            padding: 10px 15px;
+            font-size: 20px;
+            border-radius: 50px;
+            text-shadow: 0px 0px 15px #fff;
+            cursor: pointer;
+            box-shadow: 0px 0px 15px #010101;
+            &:hover {
+                transition: 0.3s;
+                background-color: #df1811;
+                text-shadow: 0px 0px 10px #fff;
+                box-shadow: 0px 0px 10px goldenrod;
+            }
+        }
+        h5 {
+            font-size: 25px;
+            text-shadow: 0px 10px 15px #010101;
+        }
+        h6 {
+            font-size: 14px;
+            color: goldenrod;
+            margin-top: 15px;
+        }
+        .action-buttons {
+            display: flex;
+            text-align: center;
+            margin-top: 10px;
+            gap: 10px;
+            button {
+                padding: 8px 10px;
+                cursor: pointer;
+                overflow: hidden;
+                background-color: #B5221C;
+                color: #fff;
+                border: none;
+                border-radius: 7px;
+                font-weight: bold;
+                font-family: "Reggae One", system-ui;
+                position: relative;
+                box-shadow: 0px 0px 10px #010101;
+                &:hover {
+                    transition: 0.3s;
+                    scale: 1.1;
+                    text-shadow: 0px 0px 10px #fff;
+                }
+            }
+        }
+    }
+}

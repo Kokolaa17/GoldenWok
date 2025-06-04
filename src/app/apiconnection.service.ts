@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Category } from './category';
 import { CategoryProducts } from './category-products';
 import { CartProduct } from './cart-product';
-import { Subject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -15,6 +15,7 @@ export class APIconnectionService {
   }
 
   public transferProductsInCart: Subject<number> = new Subject;
+  public transferCloseCreateOrLog: BehaviorSubject<boolean> = new BehaviorSubject(false);
 
   getCategorys(){
     return this.http.get<Category[]>("https://restaurant.stepprojects.ge/api/Categories/GetAll")
@@ -54,5 +55,9 @@ export class APIconnectionService {
 
   deleteFormCart(itemToDelete : number){
     return this.http.delete(`https://restaurant.stepprojects.ge/api/Baskets/DeleteProduct/${itemToDelete}`)
+  }
+
+  getFilteredProducts(vegetarian: boolean, nuts: boolean, spiciness: number){
+    return this.http.get(`https://restaurant.stepprojects.ge/api/Products/GetFiltered?vegeterian=${vegetarian}&nuts=${nuts}&spiciness=${spiciness}`)
   }
 }
