@@ -1,0 +1,42 @@
+<section>
+    <div class="register">
+        <h3>Create Account</h3>
+        <form  [formGroup]="createAccount" (ngSubmit)="registerAccount()">
+            <div class="first-last">
+                <input formControlName="firstName" id="firstName" type="text"placeholder="First Name">  
+                <input formControlName="lastName" id="lastName" type="text" placeholder="Last Name"> 
+            </div>
+            <input formControlName="email" id="email" type="email"placeholder="Email">
+            <input formControlName="password" id="password" type="password" placeholder="Password">
+            <input formControlName="age" id="age" type="number" placeholder="Age">
+            <input formControlName="phone" id="phone" type="tel"placeholder="Phone" value="+995">
+            <input formControlName="address" id="address" type="text" placeholder="Adress">
+            <input formControlName="zipcode" id="zipcode" type="text" placeholder="Zip Code">
+            <input formControlName="avatar" id="avatar" type="text" placeholder="Avatar"> 
+            <div class="Gender">
+                <div class="gender-content">
+                    <h4><i class="fa-solid fa-venus-mars"></i> Gender:</h4>
+                    <select formControlName="gender">
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                    </select>
+                </div>
+                @if (isRegistered) {
+                    <p style="color: green; margin-right: 30px;">Account Created <i class="fa-solid fa-check fa-fade"></i></p>
+                }
+                @else if(isRegistered == false) {
+                    <p [style.display]="showErrors ? 'block' : 'none'" style="color: red; margin-right: 30px;"><i class="fa-solid fa-circle-exclamation fa-fade"></i> {{badRequest}}</p>
+                }      
+            </div>
+            <button [style.cursor]="createAccount.invalid ? 'not-allowed' : 'pointer'" [style.backgroundColor]="createAccount.invalid ? '#ac1f286e' : '#AC1F28'" [disabled]="createAccount.invalid" class="submitButton" type="submit">Register</button>
+            <p>Already have an account? <span routerLink="/login">Log in !</span></p>
+            @if (isRegistered == false) {
+                <ul [style.display]="showErrors ? 'flex' : 'none'">
+                    @for (error of badRequestKeys; track $index) {
+                        <li>{{error}}</li>
+                    }
+                </ul>
+            }
+        </form>
+    </div>
+</section>

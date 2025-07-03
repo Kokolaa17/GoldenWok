@@ -32,9 +32,9 @@ export class NavBarComponent implements OnInit {
     this.getCartItemsUpdate()
   }
 
-  public itemsInCart:any;
-  public userFirstName: string = ""
-  public avatar : string = ""
+  public itemsInCart : any;
+  public userFirstName: string = "";
+  public avatar : string = "";
 
   getCartItemsNumber(){
     this.API.getCart().subscribe((data:any) => this.itemsInCart = data.length)  

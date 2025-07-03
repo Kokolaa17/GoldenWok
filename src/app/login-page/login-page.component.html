@@ -4,7 +4,7 @@
     <form [formGroup]="logInForm" (ngSubmit)="logInAccount()">
         <input type="email" placeholder="Email" formControlName="email">
         <input type="password" placeholder="Password" formControlName="password">
-        <button [style.backgroundColor]="logInForm.invalid ? '#ac1f286e' : '#AC1F28'" [disabled]="logInForm.invalid" class="logInButton" type="submit" type="submit">Log in</button>
+        <button [style.cursor]="logInForm.invalid ? 'not-allowed' : 'pointer'" [style.backgroundColor]="logInForm.invalid ? '#ac1f286e' : '#AC1F28'" [disabled]="logInForm.invalid" class="logInButton" type="submit" type="submit">Log in</button>
     </form>
     <p>Don`t have an account? <span routerLink="/register">Register!</span></p>
     <div class="displayErorrText">

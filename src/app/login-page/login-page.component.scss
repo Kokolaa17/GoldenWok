@@ -68,8 +68,12 @@ section {
             color: #fff;
             span {
                 color: #AC1F28;
-                font-weight: bold;
                 cursor: pointer;
+                &:hover {
+                    transition: 0.3s;
+                    text-decoration: underline;
+                    font-weight: bold;
+                }
             }
         }
         h6 {
