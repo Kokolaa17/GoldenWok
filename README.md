@@ -6,8 +6,6 @@ A dynamic online Asian online restaurant, developed with real API integration. U
 
 <img width="1895" height="902" alt="image" src="https://github.com/user-attachments/assets/944eb2e0-6057-48c3-b601-6e45dafbd1c0" />
 
-<img width="1892" height="902" alt="image" src="https://github.com/user-attachments/assets/8bf876f1-2d83-4807-b4b1-11f2cf853a3a" />
-
 <img width="1897" height="907" alt="image" src="https://github.com/user-attachments/assets/901d4312-78cc-469f-aa4e-994d01630556" />
 
 <img width="1918" height="906" alt="image" src="https://github.com/user-attachments/assets/fed0bb75-3180-4b8b-ad9b-e5f3cbf0b750" />
