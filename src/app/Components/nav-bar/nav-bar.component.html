@@ -1,4 +1,4 @@
-<nav>
+<nav class="main-nav">
     <div class="restaurant-logo" routerLink="">
         <img src="images/onlinerestaurantLogo.png" alt="onlinerestaurantLogo">
         <h1><span>Golden</span>Wok</h1>
@@ -16,6 +16,20 @@
         @if (this.cookies.check("userLogedIn")) {
             <li routerLinkActive="active-page" routerLink="/cart">Cart <i class="fa-solid fa-cart-shopping"></i><span>{{itemsInCart}}</span></li>
         }
+        <button><i class="fa-solid fa-phone" style="color: #ffffff;"></i></button>
+    </ul>
+    <i (click)="toggleMobileNav()" class="fa-solid fa-bars-staggered burger-bar"></i>
+</nav>
+
+<nav class="mobile-nav" [style]="showMobileNav ? 'transform: translateX(0);' : 'transform: translateX(100%);'">
+    <ul>
+        @if (this.cookies.check("userLogedIn")) {
+            <li routerLink="/user" routerLinkActive="active-page" class="user-page">{{userFirstName}} <img [src]="avatar" alt="{{userFirstName}}`s avatar"></li>
+        }
+        @else {
+            <li routerLink="/login" routerLinkActive="active-page">Log in <i class="fa-solid fa-circle-user"></i></li>
+        }
+        <li routerLinkActive="active-page" routerLink="/order">Order <i class="fa-solid fa-bowl-food"></i></li>
         <button><i class="fa-solid fa-phone" style="color: #ffffff;"></i></button>
     </ul>
 </nav>

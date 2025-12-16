@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { APIconnectionService } from '../apiconnection.service';
+import { APIconnectionService } from '../../Services/apiconnection.service';
 import { CookieService } from 'ngx-cookie-service';
 import { Router, RouterModule } from '@angular/router';
 
@@ -11,13 +11,15 @@ import { Router, RouterModule } from '@angular/router';
   styleUrl: './login-page.component.scss'
 })
 export class LoginPageComponent {
-  constructor(private http : APIconnectionService, public cookies : CookieService, public RouteR : Router){
+  
+  private readonly _http : APIconnectionService = inject(APIconnectionService);
+  private readonly _router : Router = inject(Router);
+  _cookies : CookieService = inject(CookieService);
+  
 
-  }
-
-  public badRequest: string = ""
-  public isRegistered: any = ""
-  public isLogedIn: boolean = false;
+  badRequest: string = ""
+  isRegistered: any = ""
+  isLogedIn: boolean = false;
 
   public logInForm: FormGroup = new FormGroup({
     email: new FormControl("", [ Validators.required, Validators.email]),
@@ -25,12 +27,12 @@ export class LoginPageComponent {
   })
 
   logInAccount(){
-    this.http.logIn(this.logInForm.value).subscribe({
+    this._http.logIn(this.logInForm.value).subscribe({
       next: (data : any) => {
         this.isLogedIn = true;
-        this.cookies.set("userLogedIn", data.access_token)
+        this._cookies.set("userLogedIn", data.access_token)
          setTimeout(() => {
-          this.RouteR.navigate(["/"])
+          this._router.navigate(["/"])
         }, 1500);
         this.badRequest = ""
       },

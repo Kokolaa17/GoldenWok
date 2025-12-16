@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { APIconnectionService } from '../apiconnection.service';
+import { APIconnectionService } from '../../Services/apiconnection.service';
 
 @Component({
   selector: 'app-not-loged-in',

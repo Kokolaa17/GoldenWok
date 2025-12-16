@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { APIconnectionService } from '../apiconnection.service';
+import { APIconnectionService } from '../../Services/apiconnection.service';
 import { CookieService } from 'ngx-cookie-service';
 
 @Component({
@@ -35,6 +35,7 @@ export class NavBarComponent implements OnInit {
   public itemsInCart : any;
   public userFirstName: string = "";
   public avatar : string = "";
+  public showMobileNav : boolean = false;
 
   getCartItemsNumber(){
     this.API.getCart().subscribe((data:any) => this.itemsInCart = data.length)  
@@ -52,5 +53,9 @@ export class NavBarComponent implements OnInit {
         this.avatar = data.avatar
         this.userFirstName = data.firstName
       })
+  }
+
+  toggleMobileNav() {
+    this.showMobileNav = !this.showMobileNav;
   }
 }

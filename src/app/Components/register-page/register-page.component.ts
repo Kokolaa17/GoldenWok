@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { APIconnectionService } from '../apiconnection.service';
+import { APIconnectionService } from '../../Services/apiconnection.service';
 import { Router, RouterModule } from '@angular/router';
 
 @Component({
@@ -11,15 +11,14 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class RegisterPageComponent {
 
-  constructor(private https : APIconnectionService, public Router: Router){
+  private readonly _http : APIconnectionService = inject(APIconnectionService);
+  private readonly _router : Router = inject(Router);
 
-  }
 
-
-  public badRequest: string = ""
-  public badRequestKeys: string[] = []
-  public isRegistered: any = ""
-  public showErrors: boolean = false;
+  badRequest: string = ""
+  badRequestKeys: string[] = []
+  isRegistered: any = ""
+  showErrors: boolean = false;
 
   public createAccount: FormGroup = new FormGroup({
     firstName: new FormControl("", [ Validators.required, Validators.minLength(2)]),
@@ -35,7 +34,7 @@ export class RegisterPageComponent {
   })
 
   registerAccount(){
-    this.https.register(this.createAccount.value).subscribe({
+    this._http.register(this.createAccount.value).subscribe({
       next: (data: any) => {
         this.isRegistered = true;
         this.showErrors = false;
@@ -55,6 +54,6 @@ export class RegisterPageComponent {
   }
 
   closeSignUp(){
-    this.Router.navigate(["/login"])
+    this._router.navigate(["/login"])
   }
 }

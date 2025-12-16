@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { saveUserTokenInterceptor } from './save-user-token.interceptor';
+import { saveUserTokenInterceptor } from './Interceptors/save-user-token.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), provideHttpClient(withInterceptors([saveUserTokenInterceptor,]))]
